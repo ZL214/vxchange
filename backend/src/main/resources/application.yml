@@ -1,0 +1,53 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: vxchange-server
+  datasource:
+    driver-class-name: org.sqlite.JDBC
+    # 数据库就是一个文件：backend/data/vxchange.db，删掉即重置
+    url: jdbc:sqlite:./data/vxchange.db?journal_mode=WAL&busy_timeout=8000&foreign_keys=on
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+      connection-timeout: 15000
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      continue-on-error: false
+  servlet:
+    multipart:
+      max-file-size: 8MB
+      max-request-size: 20MB
+  jackson:
+    default-property-inclusion: non_null
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    # 调试 SQL 时把下面这行打开（会打印每条 SQL）
+    # log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+
+vx:
+  jwt:
+    # 演示用固定密钥；生产请改成环境变量
+    secret: vxchange-demo-secret-key-2026-change-me-in-production
+    expire-hours: 72
+  crypto:
+    # 账号密码 AES 加密密钥（32 位）
+    aes-key: vxchange-aes-key-2026-demo-000001
+  upload:
+    dir: ./data/uploads
+  seed:
+    enabled: true
+
+logging:
+  level:
+    com.vxchange: info
+    org.springframework.jdbc.datasource.init: warn

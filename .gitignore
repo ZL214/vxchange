@@ -1,0 +1,24 @@
+# ===== 运行产物，绝不提交 =====
+backend/target/
+backend/data/
+backend/src/main/resources/static/
+frontend/node_modules/
+frontend/dist/
+*.log
+
+# ===== 仅本地保留，不上传 GitHub =====
+prototype/
+docs/
+scripts/
+.codebuddy/
+CLAUDE.md
+screenshots/
+上传到GitHub.bat
+更新到GitHub.bat
+
+# ===== 编辑器 / 系统 =====
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
